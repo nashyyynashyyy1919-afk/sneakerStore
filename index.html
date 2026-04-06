@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sneaker Store</title>
+  <link rel="stylesheet" href="shoes-style.css" />
+</head>
+<body>
+
+<header class="navbar">
+  <div class="nav-logo">SOLE<span>DROP</span></div>
+  <button class="cart-icon-btn" onclick="toggleCart()">
+    🛒 View Cart <span id="cart-count-badge">0</span>
+  </button>
+</header>
+
+<div id="cart-overlay" class="cart-overlay" onclick="toggleCart()"></div>
+
+<div id="cart-sidebar" class="cart-sidebar">
+  <div class="cart-header">
+    <h2>Your Cart</h2>
+    <button class="close-cart-btn" onclick="toggleCart()">✕</button>
+  </div>
+
+  <div id="cart-items-list" class="cart-items-list">
+    <p id="empty-cart-msg" class="empty-cart-msg">Your cart is empty.</p>
+  </div>
+
+  <div class="cart-footer">
+    <p class="cart-total">Total: <span id="cart-total-price">₱ 0.00</span></p>
+    <button class="checkout-btn">Checkout</button>
+  </div>
+</div>
+
+<main class="product-container">
+  <section class="product-images">
+    <div class="main-image-box">
+      <img id="main-image" src="shoes1.jpg" alt="Main Shoe Image" />
+    </div>
+
+    <div class="thumbnails">
+      <img src="shoes1.jpg" alt="Colorway 1" class="thumb active-thumb" onclick="changeImage('shoes1.jpg', this)" />
+      <img src="shoes2.jpg" alt="Colorway 2" class="thumb" onclick="changeImage('shoes2.jpg', this)" />
+      <img src="shoes3.jpg" alt="Colorway 3" class="thumb" onclick="changeImage('shoes3.jpg', this)" />
+      <img src="shoes4.jpg" alt="Colorway 4" class="thumb" onclick="changeImage('shoes4.jpg', this)" />
+    </div>
+  </section>
+
+  <section class="product-details">
+    <p class="product-label">NEW ARRIVAL</p>
+    <h1 class="product-name">NB 530 Sneakers</h1>
+
+    <p class="product-colorway">Colorway: <span id="colorway-name">Mocha Brown</span></p>
+    <p class="product-price">₱ 5,995.00</p>
+
+    <p class="product-description">
+      Classic retro running silhouette with ABZORB cushioning. Available in multiple colorways.
+      Mesh upper for breathability. Perfect for everyday wear.
+    </p>
+
+    <div class="option-group">
+      <label>Select Size (PH):</label>
+      <div class="size-buttons">
+        <button class="size-btn" onclick="selectSize(this)">38</button>
+        <button class="size-btn" onclick="selectSize(this)">39</button>
+        <button class="size-btn selected" onclick="selectSize(this)">40</button>
+        <button class="size-btn" onclick="selectSize(this)">41</button>
+        <button class="size-btn" onclick="selectSize(this)">42</button>
+        <button class="size-btn" onclick="selectSize(this)">43</button>
+        <button class="size-btn" onclick="selectSize(this)">44</button>
+      </div>
+      <p class="selected-size-text">Selected Size: <span id="selected-size">40</span></p>
+    </div>
+
+    <div class="option-group">
+      <label>Quantity:</label>
+      <div class="quantity-control">
+        <button class="qty-btn" onclick="changeQty(-1)">−</button>
+        <span id="qty-display">1</span>
+        <button class="qty-btn" onclick="changeQty(1)">+</button>
+      </div>
+    </div>
+
+    <button class="add-to-cart-btn" onclick="addToCart()">Add to Cart 🛒</button>
+    <p id="cart-message" class="cart-message"></p>
+  </section>
+</main>
+
+<section class="tabs-section">
+  <div class="tab-buttons">
+    <button class="tab-btn active-tab" onclick="showTab('description', this)">Description</button>
+    <button class="tab-btn" onclick="showTab('reviews', this)">Reviews</button>
+  </div>
+
+  <div id="tab-description" class="tab-content active-content">
+    <h3>Product Description</h3>
+    <p>The NB 530 is a retro-running icon built for comfort and style. Featuring a breathable mesh upper with synthetic overlays and ABZORB midsole cushioning for all-day wear.</p>
+    <ul>
+      <li>Mesh + Synthetic Upper</li>
+      <li>ABZORB Cushioned Midsole</li>
+      <li>Rubber Outsole for Grip</li>
+      <li>Available in 4 Colorways</li>
+      <li>Unisex Sizing Available</li>
+    </ul>
+  </div>
+
+  <div id="tab-reviews" class="tab-content">
+    <h3>Customer Reviews</h3>
+
+    <div class="review-card">
+      <p class="review-author">⭐⭐⭐⭐⭐ — Mikee T.</p>
+      <p>"Super comfy! Wore this the whole day and hindi sumasakit paa ko. Worth it talaga!"</p>
+    </div>
+
+    <div class="review-card">
+      <p class="review-author">⭐⭐⭐⭐⭐ — Anna R.</p>
+      <p>"Ganda ng pink colorway! Maraming nagtanong saan ko nabili. Legit quality!"</p>
+    </div>
+
+    <div class="review-card">
+      <p class="review-author">⭐⭐⭐⭐ — Jervs M.</p>
+      <p>"Black colorway is fire. Fits tru to size. Fast delivery din!"</p>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <p>© 2025 SoleDrop. All rights reserved.</p>
+</footer>
+
+<script>
+const colorwayNames = {
+  'shoes1.jpg': 'Mocha Brown',
+  'shoes2.jpg': 'Black / Grey',
+  'shoes3.jpg': 'White / Pink',
+  'shoes4.jpg': 'White / Silver'
+};
+
+const colorwayPrices = {
+  'shoes1.jpg': 5995,
+  'shoes2.jpg': 5995,
+  'shoes3.jpg': 5995,
+  'shoes4.jpg': 5995
+};
+
+let currentImage = 'shoe1.jpg';
+let selectedSize = '40';
+let quantity = 1;
+let cart = [];
+
+function changeImage(src, thumbEl) {
+  document.getElementById('main-image').src = src;
+  currentImage = src;
+
+  document.getElementById('colorway-name').textContent = colorwayNames[src] || 'Unknown';
+
+  document.querySelectorAll('.thumb').forEach(t => t.classList.remove('active-thumb'));
+  thumbEl.classList.add('active-thumb');
+}
+
+function selectSize(btn) {
+  document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  selectedSize = btn.textContent;
+  document.getElementById('selected-size').textContent = selectedSize;
+}
+
+function changeQty(change) {
+  quantity += change;
+  if (quantity < 1) quantity = 1;
+  if (quantity > 10) quantity = 10;
+  document.getElementById('qty-display').textContent = quantity;
+}
+
+function addToCart() {
+  let colorway = colorwayNames[currentImage] || 'Unknown';
+  let price = colorwayPrices[currentImage] || 5995;
+
+  let existing = cart.find(item => item.colorway === colorway && item.size === selectedSize);
+
+  if (existing) {
+    existing.qty += quantity;
+  } else {
+    cart.push({
+      image: currentImage,
+      name: 'NB 530 Sneakers',
+      colorway: colorway,
+      size: selectedSize,
+      qty: quantity,
+      price: price
+    });
+  }
+
+  updateCartUI();
+
+  let msg = document.getElementById('cart-message');
+  msg.textContent = `✅ Added ${quantity} x Size ${selectedSize} (${colorway}) to cart!`;
+  msg.style.display = 'block';
+
+  setTimeout(() => { msg.style.display = 'none'; }, 3000);
+}
+
+function updateCartUI() {
+  let totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+  document.getElementById('cart-count-badge').textContent = totalItems;
+
+  let totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+  document.getElementById('cart-total-price').textContent = '₱ ' + totalPrice.toLocaleString('en-PH') + '.00';
+
+  let listEl = document.getElementById('cart-items-list');
+  listEl.innerHTML = '';
+
+  if (cart.length === 0) {
+    listEl.innerHTML = '<p id="empty-cart-msg" class="empty-cart-msg">Your cart is empty.</p>';
+    return;
+  }
+
+  cart.forEach((item, index) => {
+    let div = document.createElement('div');
+    div.className = 'cart-item';
+
+    div.innerHTML = `
+      <img src="${item.image}" alt="${item.colorway}" class="cart-item-img" />
+      <div class="cart-item-info">
+        <p class="cart-item-name">${item.name}</p>
+        <p class="cart-item-detail">${item.colorway} · Size ${item.size}</p>
+        <p class="cart-item-detail">Qty: ${item.qty}</p>
+        <p class="cart-item-price">₱ ${(item.price * item.qty).toLocaleString('en-PH')}.00</p>
+      </div>
+      <button class="remove-btn" onclick="removeFromCart(${index})">✕</button>
+    `;
+
+    listEl.appendChild(div);
+  });
+}
+
+function removeFromCart(index) {
+  cart.splice(index, 1);
+  updateCartUI();
+}
+
+function toggleCart() {
+  let sidebar = document.getElementById('cart-sidebar');
+  let overlay = document.getElementById('cart-overlay');
+
+  sidebar.classList.toggle('cart-open');
+  overlay.classList.toggle('overlay-show');
+}
+
+function showTab(tabName, btn) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active-content'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active-tab'));
+
+  document.getElementById('tab-' + tabName).classList.add('active-content');
+  btn.classList.add('active-tab');
+}
+</script>
+
+</body>
+</html>
